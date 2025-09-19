@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>虚拟艺术馆</title>
+  <!-- 引入外部资源（合并重复的字体链接，保留一次即可） -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=ZCOOL+QingKe+HuangYou&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="src/style.css">
+  <!-- TWEEN库：用于相机平滑移动等交互效果 -->
+  <script src="https://cdn.jsdelivr.net/npm/@tweenjs/tween.js@23.1.1/dist/tween.umd.min.js"></script>
+</head>
+<body>
+  <!-- 现代风格核心交互组件（源自第一个文件，固定定位确保不被遮挡） -->
+  <div class="art-gallery-title">
+    <h1 class="main-title">虚拟艺术馆</h1>
+    <p class="sub-title">双击画作可查看详情</p>
+  </div>
+  <div class="control-panel">
+    <button class="painter-btn" data-painter="davinci">达·芬奇</button>
+    <button class="painter-btn" data-painter="picasso">毕加索</button>
+    <button class="painter-btn" data-painter="monet">莫奈</button>
+    <button class="painter-btn" data-painter="vangogh">梵高</button>
+    <button class="painter-btn" data-painter="panorama">全景视角</button>
+  </div>
+
+  <!-- 古典风格启动与过渡容器（源自第二个文件，包含开始页、加载页、装饰元素） -->
+  <div class="container">
+    <!-- 1. 开始界面（初始显示） -->
+    <div id="start-screen">
+      <!-- 四角动态古典花纹 -->
+      <div class="start-ornament top-left"></div>
+      <div class="start-ornament top-right"></div>
+      <div class="start-ornament bottom-left"></div>
+      <div class="start-ornament bottom-right"></div>
+      
+      <h1 class="title chinese-font">虚 拟 艺 术 馆</h1>
+      <p class="subtitle chinese-font">艺术与科技的完美交融</p>
+      <p class="english-title english-font">Virtual Art Gallery</p>
+      <button id="start-btn" class="chinese-font">立即体验</button>
+    </div>
+    
+    <!-- 2. 整页过渡容器（点击"立即体验"后显示，加载动画） -->
+    <div class="scroll-container">
+      <div class="ink-effect" id="ink-effect"></div> <!-- 泼墨动态效果 -->
+      <div class="scroll-top"></div> <!-- 卷轴顶部装饰 -->
+      <div class="scroll-bottom"></div> <!-- 卷轴底部装饰 -->
+      
+      <!-- 装饰线条（增强古典感） -->
+      <div class="decorative-line line-top"></div>
+      <div class="decorative-line line-bottom"></div>
+      
+      <!-- 动态古典花纹（加载时渐显旋转） -->
+      <div class="floral-ornament floral-1"></div>
+      <div class="floral-ornament floral-2"></div>
+      <div class="floral-ornament floral-3"></div>
+      <div class="floral-ornament floral-4"></div>
+      <div class="floral-ornament floral-center"></div>
+      
+      <div class="scroll-mask">
+        <div class="scroll-wrapper">
+          <div class="scroll-fullpage"></div> <!-- 整页泼墨背景 -->
+          
+          <!-- 加载内容区（进度条、提示文本） -->
+          <div class="loading-content">
+            <h2 class="loading-text chinese-font">艺术馆加载中</h2>
+            <p class="loading-subtext english-font">Loading Art Gallery...</p>
+            <div class="progress-container">
+              <div class="progress-bar"></div>
+            </div>
+            <p class="loading-quote english-font">"Art is the lie that enables us to realize the truth." - Pablo Picasso</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 3. 画作信息面板（备用，可根据需求启用） -->
+    <div class="painting-info">
+      <button class="close-btn">&times;</button>
+      <h2 class="chinese-font"></h2>
+      <p class="artist english-font"></p>
+      <p class="description"></p>
+    </div>
+    
+    <!-- 4. 加载完成提示（加载结束后显示） -->
+    <div class="hint chinese-font">艺术馆体验已就绪</div>
+  </div>
+
+  <!-- 核心逻辑脚本（放在body底部，确保DOM加载完成后执行） -->
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
